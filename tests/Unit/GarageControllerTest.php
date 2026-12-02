@@ -39,7 +39,6 @@ class GarageControllerTest extends ControllerTestCase
         $this->assertSame('3 garage(s) created.', session('success'));
     }
 
-    // Row 22: car, rentPrice 10000, amount 2, electricPrice 500
     public function testAddCarGaragesUsesCPrefixAndStoresElectricPrice(): void
     {
         $this->add(['garageType' => 'car', 'rentPrice' => 10000, 'amount' => 2, 'electricPrice' => 500]);
@@ -51,7 +50,6 @@ class GarageControllerTest extends ControllerTestCase
         }
     }
 
-    // Row 23: electric car, amount 1, electricPrice 1500
     public function testAddElectricCarGaragesUsesEPrefix(): void
     {
         $this->add(['garageType' => 'electric car', 'rentPrice' => 15000, 'amount' => 1, 'electricPrice' => 1500]);
@@ -61,7 +59,6 @@ class GarageControllerTest extends ControllerTestCase
         $this->assertEquals(1500, $garage->electricPrice);
     }
 
-    // Row 24: C005 already exists, add 2 cars
     public function testAddGarageContinuesNumberingFromLastOfSameType(): void
     {
         $this->makeGarage('C005');
@@ -71,7 +68,6 @@ class GarageControllerTest extends ControllerTestCase
         $this->assertSame(['C005', 'C006', 'C007'], $this->idsOfType('car'));
     }
 
-    // Row 25: C010 exists, add 1 bicycle
     public function testAddGarageNumberingIsIndependentPerType(): void
     {
         $this->makeGarage('C010');
@@ -81,7 +77,6 @@ class GarageControllerTest extends ControllerTestCase
         $this->assertSame(['S001'], $this->idsOfType('bicycle'));
     }
 
-    // Row 26: C998 exists, add 1 car
     public function testAddGarageAcceptsThe999LimitExactly(): void
     {
         $this->makeGarage('C998');
@@ -91,7 +86,6 @@ class GarageControllerTest extends ControllerTestCase
         $this->assertNotNull(Garage::find('C999'));
     }
 
-    // Row 27: C998 exists, add 5 cars
     public function testAddGarageOver999PerTypeIsRejected(): void
     {
         $this->makeGarage('C998');
@@ -102,7 +96,6 @@ class GarageControllerTest extends ControllerTestCase
         $this->assertSame(1, Garage::count());
     }
 
-    // Row 28: garageType = 'truck'
     public function testAddGarageInvalidTypeIsRejected(): void
     {
         $this->assertValidationFails(
@@ -111,7 +104,6 @@ class GarageControllerTest extends ControllerTestCase
         );
     }
 
-    // Row 29: car without electricPrice
     public function testAddCarGarageWithoutElectricPriceIsRejected(): void
     {
         $this->assertValidationFails(
@@ -120,7 +112,6 @@ class GarageControllerTest extends ControllerTestCase
         );
     }
 
-    // Row 30: amount = 0
     public function testAddGarageAmountZeroIsRejected(): void
     {
         $this->assertValidationFails(
@@ -129,7 +120,6 @@ class GarageControllerTest extends ControllerTestCase
         );
     }
 
-    // Row 31: amount = 1000
     public function testAddGarageAmountAbove999IsRejected(): void
     {
         $this->assertValidationFails(
@@ -138,7 +128,6 @@ class GarageControllerTest extends ControllerTestCase
         );
     }
 
-    // Row 32: rentPrice = -1
     public function testAddGarageNegativeRentPriceIsRejected(): void
     {
         $this->assertValidationFails(
@@ -149,7 +138,6 @@ class GarageControllerTest extends ControllerTestCase
 
     // ------------------------------------------------------- showAllGarages
 
-    // Row 33: S001, S002 (2000), S003 (3000), C001 (10000)
     public function testShowAllGaragesGroupsConsecutiveGaragesIntoBatches(): void
     {
         $this->makeGarage('S001', 2000);
@@ -171,7 +159,6 @@ class GarageControllerTest extends ControllerTestCase
         ], $summary);
     }
 
-    // Row 34: no garages in the database
     public function testShowAllGaragesWithNoGaragesReturnsEmptyList(): void
     {
         $view = $this->controller->showAllGarages();

@@ -46,7 +46,6 @@ class GarageController extends Controller
                 'garageType' => $type,
                 'rentPrice' => $data['rentPrice'],
                 'electricPrice' => $electricPrice,
-                'amount' => $data['amount'],
                 'created_at' => now(),
                 'updated_at' => now(),
             ];
